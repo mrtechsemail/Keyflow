@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Keyflow</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#121216"><title>Keyflow</title>
 <style>
 :root{--bg:#121216;--top:#343440;--ink:#f4f4f6;--mute:#9d9da8;--glass:rgba(60,60,72,.55);--edge:rgba(255,255,255,.14);--hi:#d9d9e0}
 :root[data-theme=light]{--bg:#f3f3f6;--top:#d9d9e2;--ink:#18181d;--mute:#62626e;--glass:rgba(255,255,255,.65);--edge:rgba(0,0,0,.1);--hi:#33333d}
@@ -32,22 +32,27 @@ input[type=file]{display:none}
 .page,.page button,.page input,.page select,.page label,.page small{font-size:1rem}
 #menu label,#menu .cat,#menu input:not([type=checkbox]),#menu>button,#menu .grp>button{min-height:54px;padding:12px 16px;background:var(--glass);border:1px solid var(--edge);border-radius:16px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 #menu .cat{justify-content:space-between}#menu label.file{justify-content:center}#menu .art{align-self:center}
+.page{background:radial-gradient(circle at 15% 5%,var(--top),transparent 55%),radial-gradient(circle at 95% 60%,#2f5d55,transparent 55%),var(--bg)}
+#menu{gap:16px}.grp{gap:16px}#menu label,#menu .cat,#menu input:not([type=checkbox]),#menu button{margin:0;padding:16px 18px;border-radius:22px;box-shadow:inset 0 1px 0 var(--edge),0 10px 24px rgba(0,0,0,.22);background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid var(--edge)}
+#wave{width:100%;height:72px;touch-action:none;cursor:pointer}#full .row svg{width:26px;height:26px}#full .row button{min-width:52px;min-height:52px;padding:0;border-radius:50%}
+#install{display:none;width:100%;margin-bottom:4px;background:var(--ink);color:var(--bg)}
+.big{flex-direction:column;width:100%;padding:36px;border-radius:24px;margin-top:40px}
 </style></head><body>
-<header><div class="row"><button id="open" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h1>Keyflow</h1><label class="file" aria-label="Add music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><input id="add" type="file" multiple accept="audio/*,.flac,.wav"></label></div>
+<header><div class="row"><button id="open" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h1>Keyflow</h1><button id="folder" aria-label="Add folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
 <input id="q" type="search" placeholder="Song, artist, album or a lyric"><h2 id="head"></h2></header>
 <div id="status" role="status"></div><main id="list"></main>
-<div id="bottom"><div id="mini"><div class="art" id="mart"></div><div class="m" id="now"><b>Nothing playing</b></div><button id="mprev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM19 5v14l-10-7z"/></svg></button><button id="mplay" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><button id="mnext" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button><button id="up" aria-label="Open player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button><i id="prog"></i></div>
-<nav><button id="home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</button><button id="liked" aria-label="Liked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 6-8 11-8 11z"/></svg>Liked</button><button id="lists" aria-label="Playlists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h10M18 12v7"/></svg>Playlists</button></nav></div>
+<div id="bottom"><button id="install">Install Keyflow on your phone</button><div id="mini"><div class="art" id="mart"></div><div class="m" id="now"><b>Nothing playing</b></div><button id="mprev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM19 5v14l-10-7z"/></svg></button><button id="mplay" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><button id="mnext" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button><button id="up" aria-label="Open player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button><i id="prog"></i></div>
+<nav><button id="home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</button><button id="liked" aria-label="Liked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C5 16 3 12.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 12.5 19 16 12 21z"/></svg>Liked</button><button id="lists" aria-label="Playlists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h10M18 12v7"/></svg>Playlists</button></nav></div>
 <div id="full" class="page"><button id="down" aria-label="Close player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="cover" id="cover"></div><h2 id="ftitle">Nothing playing</h2><p id="fartist"></p>
-<input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><div class="row" style="justify-content:space-between"><small id="at">0:00</small><small id="len">0:00</small></div>
+<canvas id="wave" width="640" height="144" role="slider" aria-label="Seek"></canvas><div class="row" style="justify-content:space-between"><small id="at">0:00</small><small id="len">0:00</small></div>
 <div class="row"><button id="shuf" aria-label="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h3l10 12h3M4 18h3L17 6h3"/></svg></button><button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM19 5v14l-10-7z"/></svg></button><button id="play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><button id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button><button id="rep" aria-label="Repeat one"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/></svg></button></div>
-<div class="row"><button id="fav" aria-label="Like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 6-8 11-8 11z"/></svg></button><button id="lyr" aria-label="Lyrics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 11h14M5 16h8"/></svg></button><button id="share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M5 12v9h14v-9"/></svg></button><button id="info" aria-label="Track options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button></div></div>
+<div class="row"><button id="fav" aria-label="Like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C5 16 3 12.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5C21 12.5 19 16 12 21z"/></svg></button><button id="lyr" aria-label="Lyrics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 11h14M5 16h8"/></svg></button><button id="share" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M5 12v9h14v-9"/></svg></button><button id="info" aria-label="Track options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button></div></div>
 <div id="menu" class="page"><button id="shut" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button>
 <h2 id="stitle">Settings</h2><div class="grp" id="cats"><button class="cat" data-c="Profile"><span>Profile</span><span>›</span></button><button class="cat" data-c="Appearance"><span>Appearance</span><span>›</span></button><button class="cat" data-c="Playback"><span>Playback</span><span>›</span></button><button class="cat" data-c="Library"><span>Library and backup</span><span>›</span></button></div><div class="grp sub" id="sProfile"><label class="file">Choose photo<input id="photo" type="file" accept="image/*"></label><div class="art" id="face" style="width:80px;height:80px;border-radius:50%"></div><label>Name<input data-p="name"></label>
 </div><div class="grp sub" id="sAppearance"><label>Theme<select data-p="theme" ><option value="system">System</option><option value="dark">Dark</option><option value="light">Light</option></select></label><label>Text size<select data-p="size" ><option value="15px">Normal</option><option value="17px">Large</option></select></label><label>Show album names<input type="checkbox" data-p="albums"></label>
 </div><div class="grp sub" id="sPlayback"><label>Crossfade<select data-p="fade" id="fade"><option value="0">Off</option><option value="4">4 seconds</option><option value="8">8 seconds</option><option value="12">12 seconds</option></select></label><label>Match keys between songs<input type="checkbox" data-p="smart"></label><label>Speed<select data-p="speed" ><option value="0.9">0.9x</option><option value="1">1x</option><option value="1.1">1.1x</option></select></label><label>Resume last song<input type="checkbox" data-p="resume"></label><label>Sleep timer<select id="sleep"><option value="0">Off</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select></label>
 </div><div class="grp sub" id="sLibrary"><label>Sort by<select data-p="sort" ><option value="added">Order added</option><option value="title">Title</option><option value="artist">Artist</option><option value="key">Key</option></select></label><label>Detect keys when adding<input type="checkbox" data-p="autokey"></label><label>Fetch lyrics when adding<input type="checkbox" data-p="autolrc"></label><label>Ask before deleting<input type="checkbox" data-p="confirm"></label>
-<input id="sbu" placeholder="Supabase project URL"><input id="sbk" type="password" placeholder="Supabase anon or publishable key"><button id="backup">Back up likes and keys</button><button id="restore">Restore likes and keys</button><button id="wipe">Delete all tracks</button></div></div>
+<input id="sbu" placeholder="Supabase project URL"><input id="sbk" type="password" placeholder="Supabase anon or publishable key"><button id="backup">Back up likes and keys</button><button id="restore">Restore likes and keys</button><button id="rescan">Rescan folders</button><label class="file">Add single files<input id="add" type="file" multiple accept="audio/*,.flac,.wav"></label><input id="dirin" type="file" webkitdirectory multiple><button id="wipe">Delete all tracks</button></div></div>
 <div id="opt" class="page"></div>
 <div id="sheet" class="page"><button id="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><div id="words"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
@@ -59,8 +64,8 @@ const MIME={flac:'audio/flac',wav:'audio/wav',mp3:'audio/mpeg',m4a:'audio/mp4',a
 const mime=n=>MIME[(n||'').split('.').pop().toLowerCase()]||'';
 const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const store=m=>db.transaction('t',m).objectStore('t');
-const save=t=>req(store('readwrite').put(t)).catch(()=>$('status').textContent='Could not save. Phone storage may be full.');
-(async()=>{const o=indexedDB.open('keyflow',1);o.onupgradeneeded=()=>o.result.createObjectStore('t',{keyPath:'id'});db=await req(o);tracks=await req(store('readonly').getAll());try{Object.assign(P,JSON.parse(localStorage.getItem('kf')||'{}'))}catch{}apply();render();const l=P.resume&&tracks.find(t=>t.id===P.last);if(l){cur=l;await load(l);A.src=url(l);A.currentTime=P.pos||0;show()}})();
+const save=t=>req(store('readwrite').put(t.handle?{...t,file:undefined}:t)).catch(()=>$('status').textContent='Could not save. Phone storage may be full.');
+(async()=>{const o=indexedDB.open('keyflow',2);o.onupgradeneeded=()=>{const d=o.result;if(!d.objectStoreNames.contains('t'))d.createObjectStore('t',{keyPath:'id'});if(!d.objectStoreNames.contains('f'))d.createObjectStore('f',{keyPath:'id',autoIncrement:true})};db=await req(o);tracks=await req(store('readonly').getAll());try{Object.assign(P,JSON.parse(localStorage.getItem('kf')||'{}'))}catch{}apply();render();await scan(false);work();const l=P.resume&&tracks.find(t=>t.id===P.last);if(l){cur=l;await load(l);A.src=url(l);A.currentTime=P.pos||0;show()}})();
 
 /* ---- import ---- */
 const tags=f=>new Promise(ok=>window.jsmediatags?jsmediatags.read(f,{onSuccess:r=>ok(r.tags),onError:()=>ok({})}):ok({}));
@@ -75,14 +80,15 @@ $('add').onchange=async e=>{
   const t={id,name:f.name,file:data,title:g.title||p[p.length-1],artist:g.artist||(p.length>1?p[0]:'Unknown artist'),album:g.album||'',art:await art(g.picture),like:false,key:'',lrc:'',plain:''};
   if(old){t.like=old.like;t.lists=old.lists;if(old.manual){t.key=old.key;t.manual=true}await remove(old);tracks=tracks.filter(x=>x!==old)}
   tracks.push(t);await save(t);render();
-  if(P.autokey){const k=await findKey(f);if(!t.manual)t.key=k}if(P.autolrc)await lyrics(t);await save(t);render();
+  if(P.autokey){const x=await analyze(f),m=t.manual&&t.key;Object.assign(t,x);if(m)t.key=m}t.genre=g.genre||'';if(P.autolrc)await lyrics(t);await save(t);render();
  }
  $('status').textContent='';
 };
 
 /* ---- key detection: chroma + Krumhansl profiles ---- */
 const MAJ=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],MIN=[6.33,2.68,3.52,5.38,2.6,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
-async function findKey(f){try{
+const findKey=async f=>(await analyze(f)).key||'';
+async function analyze(f){try{
  const sr=11025,buf=await new OfflineAudioContext(1,1,sr).decodeAudioData(await (await clean(f,f.type)).arrayBuffer()),d=buf.getChannelData(0),N=8192,c=Array(12).fill(0);
  for(let k=0;k<48;k++){const s=Math.floor((d.length-N)*(.1+.8*k/48));if(s<0)break;
   for(let n=48;n<84;n++){const w=2*Math.cos(2*Math.PI*440*2**((n-69)/12)/sr);let a=0,b=0;
@@ -92,8 +98,15 @@ async function findKey(f){try{
  const corr=(p,r)=>{const mc=c.reduce((a,b)=>a+b)/12,mp=p.reduce((a,b)=>a+b)/12;let x=0,y=0,z=0;for(let i=0;i<12;i++){const u=c[(i+r)%12]-mc,v=p[i]-mp;x+=u*v;y+=u*u;z+=v*v}return x/Math.sqrt(y*z||1)};
  let best=-2,key='';
  for(let r=0;r<12;r++)for(const [p,m] of [[MAJ,'B'],[MIN,'A']]){const s=corr(p,r);if(s>best){best=s;const major=m==='B'?r:(r+3)%12;key=((major*7+7)%12+1)+m}}
- return key;
-}catch{return ''}}
+ /* loudness every 100ms: find real start and end, so pauses inside a song are never cut */
+ const W=sr/10|0,v=[];for(let i=0;i<d.length;i+=W){let q=0,n=Math.min(W,d.length-i);for(let j=i;j<i+n;j++)q+=d[j]*d[j];v.push(Math.sqrt(q/n))}
+ const sorted=[...v].sort((a,b)=>a-b),loud=sorted[v.length*.9|0],th=Math.max(.001,loud*.02);
+ let a=v.findIndex(x=>x>th),z=v.length-1;while(z>0&&v[z]<=th)z--;a=Math.max(0,a);
+ let i=z;while(i>a&&v[i]<loud*.35)i--;
+ let gap=false,late=false;for(let j=i;j<=z;j++){if(v[j]<=th*2)gap=true;else if(gap)late=true}
+ const wave=Array.from({length:90},(_,k)=>Math.min(1,Math.max(...v.slice(k*v.length/90|0,((k+1)*v.length/90|0)+1))/(loud*1.3||1)));
+ return {key,wave,start:a/10,end:(z+1)/10,tail:late?.2:Math.max(.3,(z-i)/10),energy:v.reduce((p,q)=>p+q,0)/v.length};
+}catch{return {}}}
 // Camelot wheel distance: 0 same, 1 compatible
 function dist(a,b){if(!a||!b)return 6;const d=Math.abs(parseInt(a)-parseInt(b)),ring=Math.min(d,12-d);return ring+(a.slice(-1)===b.slice(-1)?0:1)}
 
@@ -135,7 +148,7 @@ function render(){
   row.onpointerup=row.onpointercancel=row.onpointerleave=stop;
   row.oncontextmenu=e=>{e.preventDefault();stop();held=true;options(t)};
   row.onclick=()=>{if(!held)play(t)};return row}));
- if(!l.length)$('list').textContent=tracks.length?'Nothing here yet.':'Add FLAC, WAV or other audio files to start.';
+ if(!tracks.length){const b=btn('+  Add your first music folder','Add folder',addFolder);b.className='big';$('list').replaceChildren(b)}else if(!l.length)$('list').textContent=tracks.length?'Nothing here yet.':'Add FLAC, WAV or other audio files to start.';
 }
 
 /* ---- what is really inside the file ---- */
@@ -150,7 +163,7 @@ async function flacParts(b){const at=async(o,n)=>new Uint8Array(await b.slice(o,
  const f=await at(o,2);return info&&{info,o,blocks,ok:f[0]===255&&(f[1]&254)===248}}
 async function clean(b,type){const p=await flacParts(b).catch(()=>null);
  return p&&p.ok?new Blob([new Uint8Array([102,76,97,67,128,0,0,34]),p.info,b.slice(p.o)],{type:'audio/flac'}):b.slice(0,b.size,type)}
-const load=async t=>{if(!urls.has(t.id))urls.set(t.id,URL.createObjectURL(await clean(t.file,mime(t.name||t.file.name)||t.file.type)))};
+const load=async t=>{if(!t.file&&t.handle)t.file=await t.handle.getFile();if(!urls.has(t.id))urls.set(t.id,URL.createObjectURL(await clean(t.file,mime(t.name||t.file.name)||t.file.type)))};
 
 /* ---- playback report: shows exactly which step fails ---- */
 const tryPlay=src=>new Promise(ok=>{const a=new Audio();a.preload='auto';const end=m=>{clearTimeout(w);ok(m)},w=setTimeout(()=>end('no answer after 10s'),10000);
@@ -183,14 +196,14 @@ function options(t){
  box.replaceChildren(btn('Back','Back',()=>{box.style.display='none';render();show()}),c,el('h2','',t.title),
   el('p','',t.artist+(t.album?', '+t.album:'')),el('p','','Key: '+keyName(t.key)),el('small','',`${t.name||t.id}, ${(t.file.size/1048576).toFixed(1)} MB, on this device`),
   (()=>{const w=el('div','grp'),o=el('small');o.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;user-select:text';w.append(btn('Test this file','Test this file',()=>report(t,o)),o);return w})(),
-  btn('Find key','Find key',async()=>{t.manual=false;$('status').textContent='Finding key…';const k=await findKey(t.file);if(!t.manual&&k){t.key=k;save(t)}$('status').textContent=k?'':'Could not analyze. The file contains: '+await kind(t);again()}),
+  btn('Find key','Find key',async()=>{t.manual=false;$('status').textContent='Finding key…';const x=await analyze(t.file),k=x.key;if(k){const m=t.manual&&t.key;Object.assign(t,x);if(m)t.key=m;save(t)}$('status').textContent=k?'':'Could not analyze. The file contains: '+await kind(t);again()}),
   field('Your key: D, F#m or 8A','Add',v=>{const k=toKey(v);if(!k){$('status').textContent='Type a key like D, F#m or 8A.';return}t.key=k;t.manual=true;save(t);$('status').textContent='';again()}),
   field('New playlist name','Create',v=>{if(v){t.lists=[...new Set([...(t.lists||[]),v])];save(t);again()}}),
   ...names.map(n=>{const on=t.lists?.includes(n);return btn(n,(on?'Remove from ':'Add to ')+n,()=>{t.lists=on?t.lists.filter(x=>x!==n):[...(t.lists||[]),n];save(t);again()})}),
   (()=>{let armed=!P.confirm;const d=btn('Delete from library','Delete from library',async()=>{if(!armed){armed=true;d.textContent='Tap again to delete';return}tracks=tracks.filter(x=>x!==t);await remove(t);box.style.display='none';render()});d.style.color='#ff6b6b';return d})());
  box.style.display='flex';
 }
-function show(){const t=cur;if(!t)return;$('now').replaceChildren(el('b','',t.title),el('span','',t.artist));$('ftitle').textContent=t.title;$('fartist').textContent=t.artist+(t.key?', '+keyName(t.key):'');
+function show(){const t=cur;if(!t)return;$('now').replaceChildren(el('b','',t.title),el('span','',t.artist));$('ftitle').textContent=t.title;$('fartist').textContent=t.artist+(t.key?', '+keyName(t.key):'');draw();
  for(const id of ['mart','cover'])$(id).style.backgroundImage=t.art?`url("${t.art}")`:'';$('fav').classList.toggle('on',!!t.like)}
 
 /* ---- playback and crossfade ---- */
@@ -199,7 +212,9 @@ function pick(){
  let pool=visible().filter(t=>t!==cur);if(!pool.length)pool=tracks.filter(t=>t!==cur);if(!pool.length)return cur;
  if(!P.smart&&!shuf){const l=visible(),i=l.indexOf(cur);return l[(i+1)%l.length]||pool[0]}
  let fresh=pool.filter(t=>!played.has(t.id));if(!fresh.length){played.clear();fresh=pool}
- if(P.smart){const m=Math.min(...fresh.map(t=>dist(cur&&cur.key,t.key)));fresh=fresh.filter(t=>dist(cur&&cur.key,t.key)===m)}
+ if(P.smart){const m=Math.min(...fresh.map(t=>dist(cur&&cur.key,t.key)));const up=Math.floor(played.size/4)%2?.85:1.15,want=(cur?.energy||.1)*up;
+  const cost=t=>dist(cur&&cur.key,t.key)*2+(cur?.genre&&t.genre&&cur.genre!==t.genre?1.5:0)+Math.abs((t.energy||want)-want)/want*2;
+  fresh.sort((a,b)=>cost(a)-cost(b));fresh=fresh.slice(0,fresh.length>6?2:1)}
  return shuf||P.smart?fresh[Math.random()*fresh.length|0]:fresh[0];
 }
 let timer;
@@ -207,7 +222,7 @@ async function play(t,fade=0,back=false){
  if(!t)return;if(fade)fading=true;await load(t);clearInterval(timer);B.pause();
  if(cur&&!back&&t!==cur)history.push(cur);
  const old=A,next=B;A=next;B=old;cur=t;played.add(t.id);
- next.src=url(t);next.volume=fade?0:1;if(!fade)old.pause();
+ next.src=url(t);next.currentTime=t.start||0;next.volume=fade?0:1;if(!fade)old.pause();
  fading=!!fade;
  try{await next.play().catch(async e=>{if(e.name!=='NotSupportedError')throw e;
   const data=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=()=>no(f.error);clean(t.file,mime(t.name||t.file.name)||t.file.type).then(b=>f.readAsDataURL(b),no)});
@@ -222,10 +237,11 @@ function toggle(){if(!cur)return play(visible()[0]);if(A.paused)A.play();else{cl
 const next_=()=>play(pick());
 function prev(){if(A.currentTime>4||!history.length)A.currentTime=0;else play(history.pop(),0,true)}
 for(const a of [A,B]){
- a.ontimeupdate=()=>{if(a!==A)return;$('seek').value=a.currentTime/a.duration*1000||0;$('prog').style.width=`calc((100% - 24px) * ${a.currentTime/a.duration||0})`;
+ a.ontimeupdate=()=>{if(a!==A)return;$('prog').style.width=`calc((100% - 24px) * ${a.currentTime/a.duration||0})`;
   const mm=x=>x>=0?Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'):'0:00';$('at').textContent=mm(a.currentTime);$('len').textContent=mm(a.duration);
   if(Math.abs(a.currentTime-(P.pos||0))>5){P.pos=a.currentTime;keep()}
-  const f=+P.fade;if(f&&!rep&&!fading&&tracks.length>1&&a.duration>f*2&&a.duration-a.currentTime<=f)play(pick(),f);
+  const f=+P.fade;const end=cur?.end||a.duration,mix=f?Math.min(f,cur?.tail??f):.15;
+  if(!rep&&!fading&&tracks.length>1&&a.duration>20&&end-a.currentTime<=mix)play(pick(),mix);draw();
   let i=-1;lines.forEach((l,n)=>{if(l.at<=a.currentTime)i=n});
   [...$('words').children].forEach((p,n)=>{if(n===i&&p.className!=='on'){p.scrollIntoView({block:'center'})}p.className=n===i?'on':''})};
  a.onended=()=>{if(a!==A)return;if(rep){a.currentTime=0;a.play()}else next_()};
@@ -242,9 +258,9 @@ async function share(){
  if(!cur)return;const t=cur,c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
  x.fillStyle='#221f2d';x.fillRect(0,0,1080,1350);x.fillStyle='#ffb547';x.fillRect(90,90,900,900);
  if(t.art){const i=new Image();i.src=t.art;await i.decode().then(()=>x.drawImage(i,90,90,900,900)).catch(()=>{})}
- x.fillStyle='#f4f1fa';x.font='bold 64px sans-serif';x.fillText(t.title,90,1100,900);x.font='42px sans-serif';x.fillText(t.artist,90,1170,900);x.fillStyle='#ffb547';x.fillText('Keyflow',90,1280);
+ x.fillStyle='#f4f1fa';x.font='bold 64px sans-serif';x.fillText(t.title,90,1100,900);x.font='42px sans-serif';x.fillText(t.artist,90,1170,900);x.textAlign='right';x.font='bold 96px sans-serif';x.fillText('Keyflow',990,1300);
  c.toBlob(async b=>{const f=new File([b],'song.png',{type:'image/png'});
-  if(navigator.canShare?.({files:[f]}))navigator.share({files:[f],text:t.title+' by '+t.artist}).catch(()=>{});
+  if(navigator.canShare?.({files:[f]}))navigator.share({files:[f],text:`${t.title} by ${t.artist}\nListen: https://open.spotify.com/search/${encodeURIComponent(t.title+' '+t.artist)}\nShared from Keyflow: ${location.origin}`}).catch(()=>{});
   else{const a=el('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()}});
 }
 
@@ -267,6 +283,34 @@ let armed;$('wipe').onclick=async()=>{if(!armed){armed=true;$('wipe').textConten
 $('up').onclick=$('now').onclick=$('mart').onclick=()=>open_('full',1);$('down').onclick=()=>open_('full',0);
 $('mplay').onclick=toggle;$('mnext').onclick=next_;$('mprev').onclick=prev;
 $('info').onclick=()=>cur&&options(cur);$('fav').onclick=()=>{if(cur){cur.like=!cur.like;save(cur);show();render()}};
+/* ---- music folders ---- */
+const fstore=m=>db.transaction('f',m).objectStore('f'),AUDIO=/\.(mp3|flac|wav|m4a|aac|ogg|opus)$/i;
+let scanning=false,working=false;
+async function addFolder(){if(!window.showDirectoryPicker)return $('dirin').click();
+ try{const h=await showDirectoryPicker();for(const d of await req(fstore('readonly').getAll()))if(await d.h.isSameEntry(h))return scan(true);await req(fstore('readwrite').add({h}));await scan(true)}catch(e){if(e.name!=='AbortError')$('status').textContent=e.message}}
+async function* walk(dir,path){for await(const h of dir.values()){if(h.name[0]==='.')continue;if(h.kind==='directory')yield*walk(h,path+h.name+'/');else if(AUDIO.test(h.name))yield[path+h.name,h]}}
+async function scan(ask){if(scanning)return;scanning=true;let locked=false;
+ try{for(const d of await req(fstore('readonly').getAll())){
+  let p=await d.h.queryPermission();if(p!=='granted'&&ask)p=await d.h.requestPermission();if(p!=='granted'){locked=true;continue}
+  const seen=new Set();let n=0;
+  try{for await(const [path,h] of walk(d.h,'')){const id='f'+d.id+'/'+path,file=await h.getFile();seen.add(id);let t=tracks.find(x=>x.id===id);
+   if(t){if(t.size!==file.size){t.wave=null;urls.delete(id);t.size=file.size}t.file=file;t.handle=h;continue}
+   const parts=h.name.replace(/\.\w+$/,'').split(' - ');t={id,dir:d.id,handle:h,file,size:file.size,name:h.name,title:parts[parts.length-1],artist:parts.length>1?parts[0]:'Unknown artist',album:'',art:'',like:false,key:'',lrc:'',plain:''};
+   const g=await tags(file);Object.assign(t,{title:g.title||t.title,artist:g.artist||t.artist,album:g.album||'',genre:g.genre||'',art:await art(g.picture)});
+   tracks.push(t);await save(t);if(++n%10===0){$('status').textContent=`Found ${n} songs…`;render()}}}
+  catch(e){if(e.name!=='NotFoundError'){$('status').textContent='Scan stopped: '+e.message;continue}}
+  for(const t of tracks.filter(t=>t.dir===d.id&&!seen.has(t.id))){await remove(t);tracks=tracks.filter(x=>x!==t)}
+ }}finally{scanning=false}
+ $('status').textContent=locked?'Tap here to reconnect your music folders.':'';$('status').onclick=()=>{$('status').textContent='';if(locked)scan(true)};render();work()}
+async function work(){if(working)return;working=true;
+ for(let t;(t=tracks.find(t=>!t.wave&&!t.tried&&t.file));){t.tried=true;const x=await analyze(t.file),m=t.manual&&t.key;Object.assign(t,x);if(m)t.key=m;if(P.autolrc&&!t.lrc&&!t.plain)await lyrics(t);if(tracks.includes(t))await save(t);render()}
+ working=false}
+$('folder').onclick=addFolder;$('rescan').onclick=()=>scan(true);$('dirin').onchange=$('add').onchange;
+document.onvisibilitychange=()=>{if(!document.hidden&&db)scan(false)};
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('install').style.display='block'});
+$('install').onclick=async()=>{$('install').style.display='none';await ask.prompt()};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 /* ---- controls ---- */
 addEventListener('click',()=>{A.load();B.load()},{once:true,capture:true});
 $('status').onclick=()=>$('status').textContent='';
@@ -284,7 +328,10 @@ flip('shuf',()=>shuf=!shuf);flip('rep',()=>rep=!rep);
 $('play').onclick=toggle;$('next').onclick=next_;$('prev').onclick=prev;$('share').onclick=share;
 $('lyr').onclick=()=>{parse();$('sheet').style.display='block'};$('close').onclick=()=>$('sheet').style.display='none';
 $('q').oninput=render;
-$('seek').oninput=e=>{if(A.duration)A.currentTime=e.target.value/1000*A.duration};
+function draw(){const c=$('wave'),x=c.getContext('2d'),done=A.currentTime/A.duration||0,w=cur?.wave||Array(90).fill(.12);x.clearRect(0,0,640,144);
+ w.forEach((v,i)=>{x.fillStyle=i/90<done?'#3ecf8e':'rgba(150,150,165,.45)';const h=Math.max(6,v*130);x.beginPath();x.roundRect(i*640/90+1,(144-h)*.65,4.5,h,3);x.fill()})}
+const seek=e=>{const b=$('wave').getBoundingClientRect();if(A.duration){A.currentTime=Math.min(.999,Math.max(0,(e.clientX-b.left)/b.width))*A.duration;draw()}};
+$('wave').onpointerdown=e=>{$('wave').setPointerCapture(e.pointerId);seek(e)};$('wave').onpointermove=e=>{if(e.buttons)seek(e)};
 $('sleep').onchange=e=>{clearTimeout(sleepT);const m=+e.target.value;$('status').textContent=m?`Music stops in ${m} minutes.`:'';
  if(m)sleepT=setTimeout(()=>{clearInterval(timer);fading=false;A.pause();B.pause();e.target.value=0;$('status').textContent=''},m*60000)};
 </script></body></html>
