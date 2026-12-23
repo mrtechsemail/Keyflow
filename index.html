@@ -138,6 +138,24 @@ function render(){
  if(!l.length)$('list').textContent=tracks.length?'Nothing here yet.':'Add FLAC, WAV or other audio files to start.';
 }
 
+/* ---- what is really inside the file ---- */
+async function kind(t){try{const h=String.fromCharCode(...new Uint8Array(await t.file.slice(0,16).arrayBuffer()));
+ const k=!t.file.size?'empty file':h.startsWith('fLaC')?'FLAC':h.startsWith('RIFF')?'WAV':h.startsWith('OggS')?'Ogg':h.startsWith('ID3')||h.charCodeAt(0)===255?'MP3 or AAC':h.slice(4,8)==='ftyp'?'MP4 or M4A':h.startsWith('FORM')?'AIFF, which Chrome cannot play':/^\s*[<{]/.test(h)?'a web page or text, not audio':'unknown format';
+ return k+', '+(t.file.size/1048576).toFixed(1)+' MB'}catch{return 'unreadable'}}
+
+/* ---- playback report: shows exactly which step fails ---- */
+const tryPlay=src=>new Promise(ok=>{const a=new Audio();a.preload='auto';const end=m=>{clearTimeout(w);ok(m)},w=setTimeout(()=>end('no answer after 10s'),10000);
+ a.onloadedmetadata=()=>end('opens, '+Math.round(a.duration)+'s');a.onerror=()=>end('FAILS, code '+a.error.code+' '+a.error.message);a.src=src});
+async function report(t,out){
+ const say=x=>out.textContent+=x+'\n';out.textContent='';say(t.name||t.id);say(await kind(t));
+ try{const h=new Uint8Array(await t.file.slice(0,42).arrayBuffer());if(String.fromCharCode(...h.slice(0,4))==='fLaC')say(`FLAC details: ${h[18]<<12|h[19]<<4|h[20]>>4} Hz, ${((h[20]&1)<<4|h[21]>>4)+1} bit, ${(h[20]>>1&7)+1} channels`)}catch(e){say('Header: '+e.name)}
+ say('Browser says FLAC support: '+(new Audio().canPlayType('audio/flac')||'no'));
+ let buf;try{buf=await t.file.arrayBuffer();say('Read whole file: '+buf.byteLength+' of '+t.file.size+' bytes')}catch(e){say('Read whole file: FAILS '+e.name+' '+e.message);return}
+ const u=URL.createObjectURL(new Blob([buf],{type:mime(t.name||t.file.name)}));say('Player: '+await tryPlay(u));URL.revokeObjectURL(u);
+ try{const d=await new OfflineAudioContext(1,1,11025).decodeAudioData(buf);say('Decoder: works, '+Math.round(d.duration)+'s')}catch(e){say('Decoder: FAILS '+e.name+' '+e.message)}
+ say(navigator.userAgent);
+}
+
 /* ---- track options and keys ---- */
 async function remove(t){try{await req(store('readwrite').delete(t.id))}catch{$('status').textContent='Could not delete from storage.'}
  history=history.filter(x=>x!==t);urls.delete(t.id);
@@ -154,7 +172,8 @@ function options(t){
  const names=[...new Set(tracks.flatMap(x=>x.lists||[]))];
  box.replaceChildren(btn('Back','Back',()=>{box.style.display='none';render();show()}),c,el('h2','',t.title),
   el('p','',t.artist+(t.album?', '+t.album:'')),el('p','','Key: '+keyName(t.key)),el('small','',`${t.name||t.id}, ${(t.file.size/1048576).toFixed(1)} MB, on this device`),
-  btn('Find key','Find key',async()=>{t.manual=false;$('status').textContent='Finding key…';const k=await findKey(t.file);if(!t.manual&&k){t.key=k;save(t)}$('status').textContent=k?'':'Could not analyze this file.';again()}),
+  (()=>{const w=el('div','grp'),o=el('small');o.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;user-select:text';w.append(btn('Test this file','Test this file',()=>report(t,o)),o);return w})(),
+  btn('Find key','Find key',async()=>{t.manual=false;$('status').textContent='Finding key…';const k=await findKey(t.file);if(!t.manual&&k){t.key=k;save(t)}$('status').textContent=k?'':'Could not analyze. The file contains: '+await kind(t);again()}),
   field('Your key: D, F#m or 8A','Add',v=>{const k=toKey(v);if(!k){$('status').textContent='Type a key like D, F#m or 8A.';return}t.key=k;t.manual=true;save(t);$('status').textContent='';again()}),
   field('New playlist name','Create',v=>{if(v){t.lists=[...new Set([...(t.lists||[]),v])];save(t);again()}}),
   ...names.map(n=>{const on=t.lists?.includes(n);return btn(n,(on?'Remove from ':'Add to ')+n,()=>{t.lists=on?t.lists.filter(x=>x!==n):[...(t.lists||[]),n];save(t);again()})}),
@@ -182,7 +201,7 @@ async function play(t,fade=0,back=false){
  fading=!!fade;
  try{await next.play().catch(async e=>{if(e.name!=='NotSupportedError')throw e;
   const data=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=()=>no(f.error);f.readAsDataURL(t.file.slice(0,t.file.size,mime(t.name||t.file.name)||t.file.type))});
-  if(cur!==t)return;urls.set(t.id,data);next.src=data;await next.play()})}catch(e){if(e.name!=='AbortError')$('status').textContent=`Could not play ${t.title}. ${e.name}: ${e.message}`;else return}
+  if(cur!==t)return;urls.set(t.id,data);next.src=data;await next.play()})}catch(e){if(e.name!=='AbortError')$('status').textContent=`Could not play ${t.title}. ${e.name}. The file contains: ${await kind(t)}`;else return}
  if(fade){const start=Date.now();timer=setInterval(()=>{const p=Math.min(1,(Date.now()-start)/fade/1000);next.volume=Math.sin(p*Math.PI/2);old.volume=Math.cos(p*Math.PI/2);if(p===1){clearInterval(timer);old.pause();fading=false}},50)}
  next.playbackRate=next.defaultPlaybackRate=+P.speed;P.last=t.id;keep();show();
  if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist,album:t.album});
